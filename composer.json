@@ -1,7 +1,7 @@
 {
 	"name": "phpbbmodders/whois",
 	"type": "phpbb-extension",
-	"description": "Replaces the Who is online Whois popup with a lookup that asks the right regional registry and shows the IP address's location.",
+	"description": "Replaces the Who is online Whois popup with a lookup that asks the right regional registry and shows the IP address's location, host name and Tor status.",
 	"homepage": "https://www.phpbbmodders.com/",
 	"version": "1.0.0-dev",
 	"time": "2026-12-21",

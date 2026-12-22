@@ -11,24 +11,68 @@
 </div>
 <!-- ENDIF -->
 
-<!-- IF S_WHOIS_LOOKUP_LOCATION -->
-<div class="panel bg2">
+<!-- IF WHOIS_LOOKUP_IP -->
+<div class="whois-lookup-columns">
+	<div class="panel bg2">
+		<div class="inner">
+			<h3>{L_WHOIS_LOOKUP_SUMMARY}</h3>
+			<dl class="details">
+				<dt>{L_WHOIS_LOOKUP_HOSTNAME}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_HOSTNAME -->{WHOIS_LOOKUP_HOSTNAME}<!-- ELSE -->{L_WHOIS_LOOKUP_NOT_AVAILABLE}<!-- ENDIF --></dd>
+				<dt>{L_WHOIS_LOOKUP_ASN}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_ASN -->{WHOIS_LOOKUP_ASN}<!-- ELSE -->{L_WHOIS_LOOKUP_NOT_AVAILABLE}<!-- ENDIF --></dd>
+				<dt>{L_WHOIS_LOOKUP_NETWORK}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_NETWORK -->{WHOIS_LOOKUP_NETWORK}<!-- ELSE -->{L_WHOIS_LOOKUP_NOT_AVAILABLE}<!-- ENDIF --></dd>
+				<dt>{L_WHOIS_LOOKUP_ORGANIZATION}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_ORGANIZATION -->{WHOIS_LOOKUP_ORGANIZATION}<!-- ELSE -->{L_WHOIS_LOOKUP_NOT_AVAILABLE}<!-- ENDIF --></dd>
+				<dt>{L_WHOIS_LOOKUP_ABUSE}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_ABUSE -->{WHOIS_LOOKUP_ABUSE}<!-- ELSE -->{L_WHOIS_LOOKUP_NOT_AVAILABLE}<!-- ENDIF --></dd>
+				<dt>{L_WHOIS_LOOKUP_TOR_EXIT}{L_COLON}</dt>
+				<dd<!-- IF S_WHOIS_LOOKUP_TOR --> class="whois-lookup-flagged"<!-- ENDIF -->>{WHOIS_LOOKUP_TOR}</dd>
+				<!-- IF S_WHOIS_LOOKUP_SECURITY -->
+				<dt>{L_WHOIS_LOOKUP_VPN}{L_COLON}</dt>
+				<dd<!-- IF S_WHOIS_LOOKUP_FLAGGED --> class="whois-lookup-flagged"<!-- ENDIF -->>{WHOIS_LOOKUP_VPN}</dd>
+				<dt>{L_WHOIS_LOOKUP_PROXY}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_PROXY}</dd>
+				<dt>{L_WHOIS_LOOKUP_DATACENTER}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_DATACENTER}</dd>
+				<!-- IF WHOIS_LOOKUP_COMPANY_TYPE -->
+				<dt>{L_WHOIS_LOOKUP_COMPANY_TYPE}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_COMPANY_TYPE}</dd>
+				<!-- ENDIF -->
+				<!-- ENDIF -->
+			</dl>
+		</div>
+	</div>
+
+	<!-- IF S_WHOIS_LOOKUP_LOCATION -->
+	<div class="panel bg2">
+		<div class="inner">
+			<h3>{L_WHOIS_LOOKUP_LOCATION}</h3>
+			<dl class="details">
+				<dt>{L_WHOIS_LOOKUP_COUNTRY}{L_COLON}</dt>
+				<dd><!-- IF WHOIS_LOOKUP_COUNTRY_CODE --><img src="https://flagcdn.com/24x18/{WHOIS_LOOKUP_COUNTRY_CODE}.png" width="24" height="18" alt="" /> <!-- ENDIF -->{WHOIS_LOOKUP_COUNTRY}</dd>
+				<dt>{L_WHOIS_LOOKUP_REGION}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_REGION}</dd>
+				<dt>{L_WHOIS_LOOKUP_CITY}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_CITY}</dd>
+				<dt>{L_WHOIS_LOOKUP_POSTAL}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_POSTAL}</dd>
+				<dt>{L_WHOIS_LOOKUP_COORDINATES}{L_COLON}</dt>
+				<dd>{WHOIS_LOOKUP_COORDINATES}<br /><a href="{U_WHOIS_LOOKUP_MAP}" target="_blank" rel="noopener noreferrer">{L_WHOIS_LOOKUP_VIEW_MAP}</a></dd>
+			</dl>
+		</div>
+	</div>
+	<!-- ENDIF -->
+</div>
+
+<!-- IF U_WHOIS_LOOKUP_MAP_EMBED -->
+<div class="panel">
 	<div class="inner">
-		<h3>{L_WHOIS_LOOKUP_LOCATION}</h3>
-		<dl class="details">
-			<dt>{L_WHOIS_LOOKUP_COUNTRY}{L_COLON}</dt>
-			<dd><!-- IF WHOIS_LOOKUP_COUNTRY_CODE --><img src="https://flagcdn.com/24x18/{WHOIS_LOOKUP_COUNTRY_CODE}.png" width="24" height="18" alt="" /> <!-- ENDIF -->{WHOIS_LOOKUP_COUNTRY}</dd>
-			<dt>{L_WHOIS_LOOKUP_REGION}{L_COLON}</dt>
-			<dd>{WHOIS_LOOKUP_REGION}</dd>
-			<dt>{L_WHOIS_LOOKUP_CITY}{L_COLON}</dt>
-			<dd>{WHOIS_LOOKUP_CITY}</dd>
-			<dt>{L_WHOIS_LOOKUP_POSTAL}{L_COLON}</dt>
-			<dd>{WHOIS_LOOKUP_POSTAL}</dd>
-			<dt>{L_WHOIS_LOOKUP_COORDINATES}{L_COLON}</dt>
-			<dd>{WHOIS_LOOKUP_COORDINATES}</dd>
-		</dl>
+		<iframe class="whois-lookup-map" src="{U_WHOIS_LOOKUP_MAP_EMBED}" title="{L_WHOIS_LOOKUP_MAP}" loading="lazy" referrerpolicy="no-referrer"></iframe>
 	</div>
 </div>
+<!-- ENDIF -->
 <!-- ENDIF -->
 
 <!-- IF .whois_line -->
@@ -42,6 +86,7 @@
 </div>
 <!-- ENDIF -->
 
-<a href="#" onclick="window.close(); return false;">{L_CLOSE_WINDOW}</a>
+<!-- In the Who is online overlay this page is in an iframe, where window.close() does nothing -->
+<a href="#" onclick="if (window.parent !== window &amp;&amp; window.parent.phpbbmoddersWhoisLookupClose) { window.parent.phpbbmoddersWhoisLookupClose(); } else { window.close(); } return false;">{L_CLOSE_WINDOW}</a>
 
 <!-- INCLUDE simple_footer.html -->

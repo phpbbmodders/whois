@@ -10,7 +10,9 @@
 
 namespace phpbbmodders\whois\event;
 
+use phpbb\config\config;
 use phpbb\controller\helper;
+use phpbb\template\template;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
@@ -18,17 +20,27 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 class listener implements EventSubscriberInterface
 {
+	/** @var config */
+	protected $config;
+
 	/** @var helper */
 	protected $helper;
+
+	/** @var template */
+	protected $template;
 
 	/**
 	 * Constructor
 	 *
-	 * @param helper $helper Controller helper, builds the route URL
+	 * @param config   $config   Board configuration (overlay setting)
+	 * @param helper   $helper   Controller helper, builds the route URL
+	 * @param template $template Template engine, told to load the overlay
 	 */
-	public function __construct(helper $helper)
+	public function __construct(config $config, helper $helper, template $template)
 	{
+		$this->config = $config;
 		$this->helper = $helper;
+		$this->template = $template;
 	}
 
 	/**
@@ -42,7 +54,8 @@ class listener implements EventSubscriberInterface
 	}
 
 	/**
-	 * Point the Who is online "Whois" link at this extension's lookup.
+	 * Point the Who is online "Whois" link at this extension's lookup, and
+	 * load the in-page overlay when it is turned on in the ACP.
 	 *
 	 * phpBB only shows the IP address and Whois link to admins (USER_IP is
 	 * empty otherwise), so the link is only changed when it is shown.
@@ -62,5 +75,10 @@ class listener implements EventSubscriberInterface
 			'session_id' => $event['row']['session_id'],
 		]);
 		$event['template_row'] = $template_row;
+
+		if ($this->config['whois_lookup_overlay'])
+		{
+			$this->template->assign_var('S_WHOIS_LOOKUP_OVERLAY', true);
+		}
 	}
 }

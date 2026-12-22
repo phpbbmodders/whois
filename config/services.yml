@@ -1,11 +1,15 @@
 services:
     phpbbmodders.whois.lookup:
         class: phpbbmodders\whois\service\lookup
+        arguments:
+            - '@cache.driver'
+            - '@config'
 
     phpbbmodders.whois.controller:
         class: phpbbmodders\whois\controller\main_controller
         arguments:
             - '@auth'
+            - '@config'
             - '@dbal.conn'
             - '@controller.helper'
             - '@language'
@@ -13,9 +17,21 @@ services:
             - '@phpbbmodders.whois.lookup'
             - '%tables.sessions%'
 
+    phpbbmodders.whois.controller.acp:
+        class: phpbbmodders\whois\controller\acp_controller
+        arguments:
+            - '@config'
+            - '@language'
+            - '@log'
+            - '@request'
+            - '@template'
+            - '@user'
+
     phpbbmodders.whois.listener:
         class: phpbbmodders\whois\event\listener
         arguments:
+            - '@config'
             - '@controller.helper'
+            - '@template'
         tags:
             - { name: event.listener }

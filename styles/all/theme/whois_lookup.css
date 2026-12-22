@@ -15,3 +15,32 @@
 	padding-left: var(--whois-lookup-indent, 4ch);
 	text-indent: calc(-1 * var(--whois-lookup-indent, 4ch));
 }
+
+/* Summary and location side by side when there is room */
+.whois-lookup-columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 6px;
+}
+
+.whois-lookup-columns > .panel {
+	flex: 1 1 300px;
+	min-width: 0;
+}
+
+.whois-lookup-columns dd {
+	overflow-wrap: anywhere;
+}
+
+/* A Tor exit or VPN/proxy address */
+.whois-lookup-flagged {
+	color: #bc2a4d;
+	font-weight: bold;
+}
+
+.whois-lookup-map {
+	display: block;
+	width: 100%;
+	height: 300px;
+	border: 0;
+}

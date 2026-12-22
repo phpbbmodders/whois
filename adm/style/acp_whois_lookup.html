@@ -1,0 +1,67 @@
+{% include 'overall_header.html' %}
+
+<h1>{{ lang('ACP_WHOIS_LOOKUP_SETTINGS') }}</h1>
+
+<p>{{ lang('ACP_WHOIS_LOOKUP_SETTINGS_EXPLAIN') }}</p>
+
+{% if S_ERROR %}
+<div class="errorbox">
+	<h3>{{ lang('WARNING') }}</h3>
+	<p>{{ ERROR_MSG }}</p>
+</div>
+{% endif %}
+
+<form id="acp_whois_lookup" method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<legend>{{ lang('ACP_WHOIS_LOOKUP_DISPLAY') }}</legend>
+		<dl>
+			<dt><label for="whois_lookup_overlay">{{ lang('ACP_WHOIS_LOOKUP_OVERLAY') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_OVERLAY_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" id="whois_lookup_overlay" name="whois_lookup_overlay" value="1"{% if S_WHOIS_LOOKUP_OVERLAY %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="whois_lookup_overlay" value="0"{% if not S_WHOIS_LOOKUP_OVERLAY %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+		<dl>
+			<dt><label for="whois_lookup_map">{{ lang('ACP_WHOIS_LOOKUP_MAP') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_MAP_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" id="whois_lookup_map" name="whois_lookup_map" value="1"{% if S_WHOIS_LOOKUP_MAP %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="whois_lookup_map" value="0"{% if not S_WHOIS_LOOKUP_MAP %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('ACP_WHOIS_LOOKUP_CACHE') }}</legend>
+		<dl>
+			<dt><label for="whois_lookup_cache_ttl">{{ lang('ACP_WHOIS_LOOKUP_CACHE_TTL') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_CACHE_TTL_EXPLAIN') }}</span></dt>
+			<dd><input type="number" id="whois_lookup_cache_ttl" name="whois_lookup_cache_ttl" min="0" max="{{ WHOIS_LOOKUP_MAX_CACHE_TTL }}" value="{{ WHOIS_LOOKUP_CACHE_TTL }}"> {{ lang('MINUTES') }}</dd>
+		</dl>
+		<dl>
+			<dt><label for="whois_lookup_tor_ttl">{{ lang('ACP_WHOIS_LOOKUP_TOR_TTL') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_TOR_TTL_EXPLAIN') }}</span></dt>
+			<dd><input type="number" id="whois_lookup_tor_ttl" name="whois_lookup_tor_ttl" min="{{ WHOIS_LOOKUP_MIN_TOR_TTL }}" max="{{ WHOIS_LOOKUP_MAX_TOR_TTL }}" value="{{ WHOIS_LOOKUP_TOR_TTL }}"> {{ lang('MINUTES') }}</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('ACP_WHOIS_LOOKUP_SECURITY_LEGEND') }}</legend>
+		<dl>
+			<dt><label for="whois_lookup_security">{{ lang('ACP_WHOIS_LOOKUP_SECURITY') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_SECURITY_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" id="whois_lookup_security" name="whois_lookup_security" value="1"{% if S_WHOIS_LOOKUP_SECURITY %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="whois_lookup_security" value="0"{% if not S_WHOIS_LOOKUP_SECURITY %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+		<dl>
+			<dt><label for="whois_lookup_ipapi_key">{{ lang('ACP_WHOIS_LOOKUP_KEY') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_WHOIS_LOOKUP_KEY_EXPLAIN') }}</span></dt>
+			<dd><input type="text" class="text" id="whois_lookup_ipapi_key" name="whois_lookup_ipapi_key" maxlength="128" size="40" autocomplete="off" value="{{ WHOIS_LOOKUP_IPAPI_KEY }}"></dd>
+		</dl>
+	</fieldset>
+
+	<fieldset class="submit-buttons">
+		<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}">&nbsp;
+		<input class="button2" type="reset" id="reset" name="reset" value="{{ lang('RESET') }}">
+		{{ S_FORM_TOKEN }}
+	</fieldset>
+</form>
+
+{% include 'overall_footer.html' %}
