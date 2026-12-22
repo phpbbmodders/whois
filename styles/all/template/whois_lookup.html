@@ -1,3 +1,4 @@
+<!-- INCLUDECSS @phpbbmodders_whois/whois_lookup.css -->
 <!-- INCLUDE simple_header.html -->
 
 <h2>{L_WHOIS}<!-- IF WHOIS_LOOKUP_IP -->{L_COLON} {WHOIS_LOOKUP_IP}<!-- ENDIF --></h2>
@@ -30,11 +31,13 @@
 </div>
 <!-- ENDIF -->
 
-<!-- IF WHOIS_LOOKUP_RECORD -->
+<!-- IF .whois_line -->
 <div class="panel">
 	<div class="inner">
 		<p>{L_WHOIS_LOOKUP_SERVER}{L_COLON} <strong>{WHOIS_LOOKUP_SERVER}</strong></p>
-		<pre>{WHOIS_LOOKUP_RECORD}</pre>
+		<div class="whois-lookup-record">
+			<!-- BEGIN whois_line --><div class="whois-lookup-line" style="--whois-lookup-indent: {whois_line.INDENT}ch;">{whois_line.TEXT}</div><!-- END whois_line -->
+		</div>
 	</div>
 </div>
 <!-- ENDIF -->

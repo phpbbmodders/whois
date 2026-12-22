@@ -107,10 +107,20 @@ class main_controller
 		$this->template->assign_vars([
 			'WHOIS_LOOKUP_IP'		=> $ip,
 			'WHOIS_LOOKUP_SERVER'	=> $whois['server'],
-			'WHOIS_LOOKUP_RECORD'	=> $this->escape($whois['response']),
 			'WHOIS_LOOKUP_ERROR'	=> ($whois['error'] !== '') ? $this->language->lang('WHOIS_LOOKUP_CONNECT_ERROR', $whois['server'], $this->escape($whois['error'])) : '',
 			'S_WHOIS_LOOKUP_LOCATION'	=> $location !== null,
 		]);
+
+		// One block per line, so the template can wrap long lines with a
+		// hanging indent instead of making the popup scroll sideways
+		$lines = ($whois['response'] === '') ? [] : preg_split('/\r\n|\r|\n/', rtrim($whois['response']));
+		foreach ($lines as $line)
+		{
+			$this->template->assign_block_vars('whois_line', [
+				'TEXT'		=> $this->escape($line),
+				'INDENT'	=> $this->value_column($line),
+			]);
+		}
 
 		if ($location !== null)
 		{
@@ -137,5 +147,25 @@ class main_controller
 	protected function escape(string $text): string
 	{
 		return utf8_htmlspecialchars($text);
+	}
+
+	/**
+	 * Find where a record line's value starts, so a wrapped line can continue
+	 * under the value rather than under the field name.
+	 *
+	 * "OrgName:        Google LLC" gives 16. Lines without a "Name: value"
+	 * layout, or with a very long field name, get a small fixed indent.
+	 *
+	 * @param string $line One line of a Whois record
+	 * @return int Indent in characters
+	 */
+	protected function value_column(string $line): int
+	{
+		if (preg_match('/^(\s*[^\s:][^:]{0,30}:\s+)\S/', $line, $match) && strlen($match[1]) <= 32)
+		{
+			return strlen($match[1]);
+		}
+
+		return 4;
 	}
 }
