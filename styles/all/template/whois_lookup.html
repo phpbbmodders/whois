@@ -89,4 +89,15 @@
 <!-- In the Who is online overlay this page is in an iframe, where window.close() does nothing -->
 <a href="#" onclick="if (window.parent !== window &amp;&amp; window.parent.phpbbmoddersWhoisLookupClose) { window.parent.phpbbmoddersWhoisLookupClose(); } else { window.close(); } return false;">{L_CLOSE_WINDOW}</a>
 
+<script>
+// In the overlay, Escape pressed inside this page closes the overlay too
+if (window.parent !== window) {
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && window.parent.phpbbmoddersWhoisLookupClose) {
+			window.parent.phpbbmoddersWhoisLookupClose();
+		}
+	});
+}
+</script>
+
 <!-- INCLUDE simple_footer.html -->
