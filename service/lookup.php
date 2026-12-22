@@ -44,7 +44,7 @@ class lookup
 	const MAX_RESPONSE = 262144;
 
 	/** Location service; its free tier is HTTP only */
-	const GEO_URL = 'http://ip-api.com/json/%s?fields=status,country,countryCode,regionName,city,zip,lat,lon';
+	const GEO_URL = 'http://ip-api.com/json/%s?fields=status,country,countryCode,regionName,city,zip,lat,lon,as';
 
 	/** The Tor Project's list of current exit node addresses, one per line */
 	const TOR_LIST_URL = 'https://check.torproject.org/torbulkexitlist';
@@ -147,7 +147,8 @@ class lookup
 	 *
 	 * @param string $ip IPv4 or IPv6 address
 	 * @return array|null country, country_code (two lowercase letters or ''),
-	 *                    region, city, postal, lat, lon; null if unknown
+	 *                    region, city, postal, lat, lon, asn ("AS15169" or '');
+	 *                    null if unknown
 	 */
 	public function location(string $ip): ?array
 	{
@@ -177,6 +178,8 @@ class lookup
 			'postal'		=> (string) ($data['zip'] ?? ''),
 			'lat'			=> (float) ($data['lat'] ?? 0),
 			'lon'			=> (float) ($data['lon'] ?? 0),
+			// "AS15169 Google LLC"; used when the Whois record has no ASN
+			'asn'			=> preg_match('/^AS(\d+)\b/', (string) ($data['as'] ?? ''), $match) ? 'AS' . $match[1] : '',
 		];
 
 		$this->cache_put('geo', $ip, $location);

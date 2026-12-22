@@ -111,6 +111,12 @@ class main_controller
 		$summary = $this->lookup->summary($whois['response'], $whois['server']);
 		$location = $this->lookup->location($ip);
 		$tor = $this->lookup->is_tor_exit($ip);
+
+		// ARIN records often leave OriginAS empty; ip-api.com knows the ASN
+		if ($summary['asn'] === '' && $location !== null)
+		{
+			$summary['asn'] = $location['asn'];
+		}
 		$security = $this->lookup->security($ip);
 
 		$this->template->assign_vars([
