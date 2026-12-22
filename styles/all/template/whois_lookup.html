@@ -1,0 +1,44 @@
+<!-- INCLUDE simple_header.html -->
+
+<h2>{L_WHOIS}<!-- IF WHOIS_LOOKUP_IP -->{L_COLON} {WHOIS_LOOKUP_IP}<!-- ENDIF --></h2>
+
+<!-- IF WHOIS_LOOKUP_ERROR -->
+<div class="panel">
+	<div class="inner">
+		<p class="error">{WHOIS_LOOKUP_ERROR}</p>
+	</div>
+</div>
+<!-- ENDIF -->
+
+<!-- IF S_WHOIS_LOOKUP_LOCATION -->
+<div class="panel bg2">
+	<div class="inner">
+		<h3>{L_WHOIS_LOOKUP_LOCATION}</h3>
+		<dl class="details">
+			<dt>{L_WHOIS_LOOKUP_COUNTRY}{L_COLON}</dt>
+			<dd><!-- IF WHOIS_LOOKUP_COUNTRY_CODE --><img src="https://flagcdn.com/24x18/{WHOIS_LOOKUP_COUNTRY_CODE}.png" width="24" height="18" alt="" /> <!-- ENDIF -->{WHOIS_LOOKUP_COUNTRY}</dd>
+			<dt>{L_WHOIS_LOOKUP_REGION}{L_COLON}</dt>
+			<dd>{WHOIS_LOOKUP_REGION}</dd>
+			<dt>{L_WHOIS_LOOKUP_CITY}{L_COLON}</dt>
+			<dd>{WHOIS_LOOKUP_CITY}</dd>
+			<dt>{L_WHOIS_LOOKUP_POSTAL}{L_COLON}</dt>
+			<dd>{WHOIS_LOOKUP_POSTAL}</dd>
+			<dt>{L_WHOIS_LOOKUP_COORDINATES}{L_COLON}</dt>
+			<dd>{WHOIS_LOOKUP_COORDINATES}</dd>
+		</dl>
+	</div>
+</div>
+<!-- ENDIF -->
+
+<!-- IF WHOIS_LOOKUP_RECORD -->
+<div class="panel">
+	<div class="inner">
+		<p>{L_WHOIS_LOOKUP_SERVER}{L_COLON} <strong>{WHOIS_LOOKUP_SERVER}</strong></p>
+		<pre>{WHOIS_LOOKUP_RECORD}</pre>
+	</div>
+</div>
+<!-- ENDIF -->
+
+<a href="#" onclick="window.close(); return false;">{L_CLOSE_WINDOW}</a>
+
+<!-- INCLUDE simple_footer.html -->

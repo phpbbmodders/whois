@@ -1,0 +1,21 @@
+services:
+    phpbbmodders.whois.lookup:
+        class: phpbbmodders\whois\service\lookup
+
+    phpbbmodders.whois.controller:
+        class: phpbbmodders\whois\controller\main_controller
+        arguments:
+            - '@auth'
+            - '@dbal.conn'
+            - '@controller.helper'
+            - '@language'
+            - '@template'
+            - '@phpbbmodders.whois.lookup'
+            - '%tables.sessions%'
+
+    phpbbmodders.whois.listener:
+        class: phpbbmodders\whois\event\listener
+        arguments:
+            - '@controller.helper'
+        tags:
+            - { name: event.listener }

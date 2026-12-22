@@ -1,0 +1,5 @@
+phpbbmodders_whois_lookup:
+    path: /whois/{session_id}
+    defaults: { _controller: phpbbmodders.whois.controller:handle }
+    requirements:
+        session_id: '[a-f0-9]{32}'
