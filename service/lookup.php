@@ -150,7 +150,7 @@ class lookup
 	 *                    region, city, postal, lat, lon, asn ("AS15169" or '');
 	 *                    null if unknown
 	 */
-	public function location(string $ip): ?array
+	public function location(string $ip): array|null
 	{
 		if (!$this->is_public($ip))
 		{
@@ -223,7 +223,7 @@ class lookup
 	 * @return bool|null True if it is a Tor exit, false if not, null if the
 	 *                   list could not be downloaded
 	 */
-	public function is_tor_exit(string $ip): ?bool
+	public function is_tor_exit(string $ip): bool|null
 	{
 		$list = $this->cache->get(self::CACHE_PREFIX . 'tor_list');
 
@@ -267,7 +267,7 @@ class lookup
 	 * @return array|null vpn, proxy, datacenter (bools), company_type; null
 	 *                    when off, for private addresses, or on failure
 	 */
-	public function security(string $ip): ?array
+	public function security(string $ip): array|null
 	{
 		$key = (string) $this->config['whois_lookup_ipapi_key'];
 		if (!$this->config['whois_lookup_security'] || $key === '' || !$this->is_public($ip))
@@ -382,7 +382,7 @@ class lookup
 	 * @param array  $headers Extra request headers
 	 * @return string|null Response body, or null on failure or a non-2xx status
 	 */
-	protected function http_get(string $url, array $headers = []): ?string
+	protected function http_get(string $url, array $headers = []): string|null
 	{
 		$context = stream_context_create(['http' => [
 			'timeout'		=> self::TIMEOUT,
